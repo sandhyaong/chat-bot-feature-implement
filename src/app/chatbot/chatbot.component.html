@@ -1,0 +1,18 @@
+<div class="chatbot-container" [ngClass]="{ 'open': isChatOpen }">
+    <div class="chat-header" (click)="toggleChat()">
+      <h4>Chat Support</h4>
+      <button class="close-btn">&times;</button>
+    </div>
+    <div class="chat-content" *ngIf="isChatOpen">
+      <div class="chat-messages">
+        <div *ngFor="let message of messages" [class.user]="message.sender === 'user'" class="message">
+          <span>{{ message.text }}</span>
+        </div>
+      </div>
+      <div class="chat-input">
+        <input [(ngModel)]="userInput" placeholder="Type a message..." (keydown.enter)="sendMessage()" />
+        <button (click)="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+  
